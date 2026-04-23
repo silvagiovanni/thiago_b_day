@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversário 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      font-family: 'Arial', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 600px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .heart {
+      font-size: 2.5rem;
+      margin: 10px 0 20px 0;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    button {
+      background: #ffcc00;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .envelope-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: opacity 0.6s ease-out;
+    }
+
+    .envelope-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope {
+      background: white;
+      width: 400px;
+      height: 250px;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      text-align: center;
+      color: #333;
+      animation: envelopeEnter 0.8s ease-out;
+    }
+
+    @keyframes envelopeEnter {
+      from {
+        transform: scale(0.3) rotateY(-90deg);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1) rotateY(0deg);
+        opacity: 1;
+      }
+    }
+
+    .envelope h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #666;
+    }
+
+    .envelope .from-to {
+      margin: 15px 0;
+      font-size: 1rem;
+    }
+
+    .envelope .from {
+      margin-bottom: 15px;
+    }
+
+    .envelope .to {
+      margin-bottom: 25px;
+    }
+
+    .envelope .label {
+      font-size: 0.85rem;
+      color: #999;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .envelope .value {
+      font-size: 1.1rem;
+      color: #333;
+      font-weight: bold;
+      margin-top: 3px;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 40px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-weight: bold;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .content-wrapper {
+      opacity: 1;
+      transition: opacity 0.6s ease-out;
+    }
+
+    .content-wrapper.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Envelope (Carta) -->
+  <div class="envelope-overlay" id="envelopeOverlay">
+    <div class="envelope">
+      <h2>📮 Você recebeu uma carta! 📮</h2>
+      <div class="from-to">
+        <div class="from">
+          <div class="label">De:</div>
+          <div class="value">Giovanni Silva</div>
+        </div>
+        <div class="to">
+          <div class="label">Para:</div>
+          <div class="value">Thiago Miranda</div>
+        </div>
+      </div>
+      <button class="open-btn" onclick="openEnvelope()">Clique para abrir</button>
+    </div>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <div class="content-wrapper" id="contentWrapper">
+    <div class="card">
+    <h1>🎂 Feliz Aniversário! 🎉</h1>
+
+    <p>
+      Hoje é um dia especial, e eu não poderia deixar de te desejar tudo de melhor!
+      Que sua vida seja sempre cheia de saúde, alegria, conquistas e momentos felizes.
+    </p>
+
+    <p>
+      Ter você como primo é algo muito importante pra mim.
+      Sou grato por todos os momentos, risadas e histórias que já vivemos e por todas as que ainda virão.
+    </p>
+
+    <div class="heart">❤️</div>
+
+    <p>
+      Que este novo ano venha com muita paz, realizações e sonhos se tornando realidade.
+      Aproveite muito o seu dia!
+    </p>
+
+    <!-- 
+      INSTRUÇÕES:
+      1. Coloque o arquivo da música (ex: musica.mp3) na mesma pasta que este HTML.
+      2. Se o nome do arquivo for diferente, altere o src abaixo.
+    -->
+    <audio id="bg-music" loop>
+      <source src="musica.mp3" type="audio/mpeg" />
+      Seu navegador não suporta áudio HTML5.
+    </audio>
+
+    <footer>
+      Com carinho, primo Giovanni 💙
+    </footer>
+    </div>
+  </div>
+
+  <script>
+    function openEnvelope() {
+      const envelope = document.getElementById('envelopeOverlay');
+      const content = document.getElementById('contentWrapper');
+      
+      // Adiciona classe para esconder o envelope
+      envelope.classList.add('hidden');
+      
+      // Mostra o conteúdo principal
+      content.classList.remove('hidden');
+      
+      // Toca a música
+      setTimeout(() => {
+        playMusic();
+      }, 300);
+    }
+
+    function playMusic() {
+      const music = document.getElementById('bg-music');
+      music.play();
+    }
+  </script>
+</body>
+</html>
